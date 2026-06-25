@@ -1,0 +1,51 @@
+drop database  employee; 
+
+create database employee; 
+
+use employee; 
+
+create table employee(empid int,name varchar(30),salary int); 
+
+create table empoloyee_audit(empid int,actiontype varchar(30),actiontime datetime); 
+
+  
+
+insert into employee values(101,'santhosh',40000); 
+
+insert into employee values(102,'hari',50000); 
+
+insert into employee values(103,'gowri',34000); 
+
+insert into employee values(104,'kavitha',44000); 
+
+select * from employee; 
+
+  
+
+  
+
+delimiter // 
+
+create trigger trigger1 
+
+before insert on employee create database employee; 
+
+ 
+
+for each row 
+
+begin 
+
+if new.salary(10000then 
+
+signal sqlstate='45000' 
+
+set_message text='salary cannot below 10000'); 
+
+end if 
+
+end 
+
+delimiter ; 
+
+select*from employee;
